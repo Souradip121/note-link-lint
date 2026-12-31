@@ -174,7 +174,7 @@ class NoteFolder:
 
 def close_matches(word, choices):
     by_lower = {choice.lower(): choice for choice in choices}
-    return [by_lower[key] for key in difflib.get_close_matches(word.lower(), by_lower)]
+    return [by_lower[key] for key in difflib.get_close_matches(word.lower(), by_lower, cutoff=0.7)]
 
 
 def check_link(folder, note, link, suggest):
